@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>Painel</h2>
+<div class="cards">
+  <div class="cartao"><strong>{{ resumo.produtos }}</strong>Produtos cadastrados</div>
+  <div class="cartao"><strong>{{ resumo.unidades }}</strong>Unidades em estoque</div>
+  <div class="cartao"><strong>{{ resumo.valor_total | brl }}</strong>Valor total em estoque</div>
+  <div class="cartao"><strong>{{ resumo.em_alerta }}</strong>Produtos em alerta</div>
+</div>
+<div class="cartao">
+  <h3>Produtos com estoque baixo</h3>
+  {% if alertas %}
+  <table>
+    <tr><th>Código</th><th>Produto</th><th class="num">Saldo</th><th class="num">Mínimo</th><th></th></tr>
+    {% for p in alertas %}
+    <tr>
+      <td>{{ p.codigo }}</td><td>{{ p.nome }}</td>
+      <td class="num baixo">{{ p.quantidade }}</td><td class="num">{{ p.estoque_minimo }}</td>
+      <td><a class="botao" href="{{ url_for('main.movimentar', produto_id=p.id, tipo='ENTRADA') }}">Repor</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>Nenhum produto abaixo do estoque mínimo.</p>
+  {% endif %}
+</div>
+{% endblock %}

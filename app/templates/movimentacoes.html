@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>Histórico de movimentações</h2>
+<form class="linha" method="get">
+  <div class="campo"><label for="produto_id">Produto</label>
+    <select id="produto_id" name="produto_id">
+      <option value="">Todos</option>
+      {% for p in produtos %}
+      <option value="{{ p.id }}" {{ 'selected' if produto_id == p.id|string }}>{{ p.codigo }} - {{ p.nome }}</option>
+      {% endfor %}
+    </select></div>
+  <button type="submit">Filtrar</button>
+</form>
+{% if movimentacoes %}
+<table>
+  <tr><th>Data/hora</th><th>Produto</th><th>Tipo</th><th class="num">Qtd.</th><th>Motivo</th></tr>
+  {% for m in movimentacoes %}
+  <tr>
+    <td>{{ m.data_hora }}</td><td>{{ m.codigo }} - {{ m.produto }}</td>
+    <td class="{{ 'entrada' if m.tipo == 'ENTRADA' else 'saida' }}">{{ 'Entrada' if m.tipo == 'ENTRADA' else 'Saída' }}</td>
+    <td class="num">{{ m.quantidade }}</td><td>{{ m.motivo or '' }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p>Nenhuma movimentação registrada.</p>{% endif %}
+{% endblock %}

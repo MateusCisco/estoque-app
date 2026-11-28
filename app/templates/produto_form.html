@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>{{ 'Novo produto' if novo else 'Editar produto' }}</h2>
+<div class="cartao">
+<form method="post">
+  <div class="campo"><label for="codigo">Código *</label>
+    <input id="codigo" name="codigo" maxlength="30" required value="{{ produto.get('codigo', '') }}"></div>
+  <div class="campo"><label for="nome">Nome *</label>
+    <input id="nome" name="nome" maxlength="100" required value="{{ produto.get('nome', '') }}"></div>
+  <div class="campo"><label for="categoria_id">Categoria *</label>
+    <select id="categoria_id" name="categoria_id" required>
+      {% for c in categorias %}
+      <option value="{{ c.id }}" {{ 'selected' if produto.get('categoria_id')|string == c.id|string }}>{{ c.nome }}</option>
+      {% endfor %}
+    </select></div>
+  <div class="campo"><label for="preco">Preço (R$) *</label>
+    <input id="preco" name="preco" required inputmode="decimal" value="{{ produto.get('preco', '') }}"></div>
+  <div class="campo"><label for="estoque_minimo">Estoque mínimo</label>
+    <input id="estoque_minimo" name="estoque_minimo" type="number" min="0" value="{{ produto.get('estoque_minimo', 0) }}"></div>
+  {% if novo %}
+  <div class="campo"><label for="quantidade">Quantidade inicial</label>
+    <input id="quantidade" name="quantidade" type="number" min="0" value="{{ produto.get('quantidade', 0) }}"></div>
+  {% else %}
+  <p>Saldo atual: <strong>{{ saldo }}</strong> (altere o saldo pela tela <a href="{{ url_for('main.movimentar', produto_id=produto_id) }}">Movimentar</a>).</p>
+  {% endif %}
+  <button type="submit">Salvar</button>
+  <a class="botao sec" href="{{ url_for('main.produtos') }}">Cancelar</a>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>Produtos</h2>
+<form class="linha" method="get">
+  <div class="campo"><label for="busca">Buscar (nome ou código)</label>
+    <input id="busca" name="busca" value="{{ busca }}"></div>
+  <div class="campo"><label for="categoria_id">Categoria</label>
+    <select id="categoria_id" name="categoria_id">
+      <option value="">Todas</option>
+      {% for c in categorias %}
+      <option value="{{ c.id }}" {{ 'selected' if categoria_id == c.id|string }}>{{ c.nome }}</option>
+      {% endfor %}
+    </select></div>
+  <button type="submit">Filtrar</button>
+  <a class="botao sec" href="{{ url_for('main.produtos') }}">Limpar</a>
+  <a class="botao" href="{{ url_for('main.produto_novo') }}">+ Novo produto</a>
+</form>
+{% if produtos %}
+<table>
+  <tr><th>Código</th><th>Nome</th><th>Categoria</th><th class="num">Preço</th>
+      <th class="num">Saldo</th><th class="num">Mínimo</th><th>Ações</th></tr>
+  {% for p in produtos %}
+  <tr>
+    <td>{{ p.codigo }}</td><td>{{ p.nome }}</td><td>{{ p.categoria }}</td>
+    <td class="num">{{ p.preco | brl }}</td>
+    <td class="num {{ 'baixo' if p.quantidade <= p.estoque_minimo }}">{{ p.quantidade }}</td>
+    <td class="num">{{ p.estoque_minimo }}</td>
+    <td class="acoes">
+      <a class="botao" href="{{ url_for('main.produto_editar', produto_id=p.id) }}">Editar</a>
+      <form class="inline" method="post" action="{{ url_for('main.produto_excluir', produto_id=p.id) }}"
+            onsubmit="return confirm('Excluir o produto {{ p.nome|e }}?');">
+        <button class="perigo" type="submit">Excluir</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Nenhum produto encontrado.</p>
+{% endif %}
+{% endblock %}

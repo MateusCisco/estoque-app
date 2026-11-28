@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>Movimentar estoque</h2>
+<div class="cartao">
+<form method="post">
+  <div class="campo"><label for="produto_id">Produto *</label>
+    <select id="produto_id" name="produto_id" required>
+      <option value="">Selecione...</option>
+      {% for p in produtos %}
+      <option value="{{ p.id }}" {{ 'selected' if selecionado == p.id|string }}>{{ p.codigo }} - {{ p.nome }} (saldo: {{ p.quantidade }})</option>
+      {% endfor %}
+    </select></div>
+  <div class="campo"><label for="tipo">Tipo *</label>
+    <select id="tipo" name="tipo">
+      <option value="ENTRADA" {{ 'selected' if tipo == 'ENTRADA' }}>Entrada</option>
+      <option value="SAIDA" {{ 'selected' if tipo == 'SAIDA' }}>Saída</option>
+    </select></div>
+  <div class="campo"><label for="quantidade">Quantidade *</label>
+    <input id="quantidade" name="quantidade" type="number" min="1" required></div>
+  <div class="campo"><label for="motivo">Motivo</label>
+    <input id="motivo" name="motivo" maxlength="200" placeholder="Ex.: compra, venda, perda"></div>
+  <button type="submit">Registrar</button>
+</form>
+</div>
+{% endblock %}
