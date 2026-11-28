@@ -1,0 +1,18 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Banco de dados local e segredos
+instance/
+*.db
+*.sqlite3
+.env
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
