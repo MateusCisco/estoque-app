@@ -1,0 +1,23 @@
+Comando: python -m unittest -v
+Data da execução: 01/12/2026 22:05
+
+test_ct12_fluxo_completo_pela_interface (tests.test_interface.TestInterface.test_ct12_fluxo_completo_pela_interface) ... ok
+test_ct14_paginas_principais_respondem (tests.test_interface.TestInterface.test_ct14_paginas_principais_respondem) ... ok
+test_ct11_categoria_duplicada_e_bloqueada (tests.test_services.TestCategorias.test_ct11_categoria_duplicada_e_bloqueada) ... ok
+test_ct15_desempenho_listagem_1000_produtos (tests.test_services.TestDesempenho.test_ct15_desempenho_listagem_1000_produtos) ... ok
+test_ct07_entrada_aumenta_saldo (tests.test_services.TestMovimentacoes.test_ct07_entrada_aumenta_saldo) ... ok
+test_ct08_saida_acima_do_saldo_e_bloqueada (tests.test_services.TestMovimentacoes.test_ct08_saida_acima_do_saldo_e_bloqueada) ... ok
+test_ct09_saida_valida_reduz_saldo_e_gera_historico (tests.test_services.TestMovimentacoes.test_ct09_saida_valida_reduz_saldo_e_gera_historico) ... ok
+test_ct10_alerta_de_estoque_baixo (tests.test_services.TestMovimentacoes.test_ct10_alerta_de_estoque_baixo) ... ok
+test_ct13_quantidade_de_movimentacao_deve_ser_positiva (tests.test_services.TestMovimentacoes.test_ct13_quantidade_de_movimentacao_deve_ser_positiva) ... ok
+test_ct01_cadastrar_produto_valido (tests.test_services.TestProdutos.test_ct01_cadastrar_produto_valido) ... ok
+test_ct02_codigo_duplicado_e_bloqueado (tests.test_services.TestProdutos.test_ct02_codigo_duplicado_e_bloqueado) ... ok
+test_ct03_preco_negativo_e_campos_invalidos (tests.test_services.TestProdutos.test_ct03_preco_negativo_e_campos_invalidos) ... ok
+test_ct04_consultar_por_nome_e_codigo (tests.test_services.TestProdutos.test_ct04_consultar_por_nome_e_codigo) ... ok
+test_ct05_editar_produto_sem_alterar_saldo (tests.test_services.TestProdutos.test_ct05_editar_produto_sem_alterar_saldo) ... ok
+test_ct06_exclusao_respeita_saldo (tests.test_services.TestProdutos.test_ct06_exclusao_respeita_saldo) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.178s
+
+OK
