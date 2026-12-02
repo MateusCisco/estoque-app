@@ -124,4 +124,4 @@ Nenhuma senha, token ou credencial é publicada. Valores sensíveis devem ficar 
 
 ## Autor
 
-NOME DO ALUNO — Curso — Instituição — 2026
+Mateus Henrique Soares Silva — Engenharia de Software — FABRICA DE SOFTWARE II
