@@ -1,8 +1,10 @@
 Comando: python -m unittest -v
-Data da execução: 01/12/2026 22:05
+Data da execução: 28/11/2026 22:54
 
 test_ct12_fluxo_completo_pela_interface (tests.test_interface.TestInterface.test_ct12_fluxo_completo_pela_interface) ... ok
 test_ct14_paginas_principais_respondem (tests.test_interface.TestInterface.test_ct14_paginas_principais_respondem) ... ok
+test_ct18_editar_e_excluir_pela_interface (tests.test_interface.TestInterface.test_ct18_editar_e_excluir_pela_interface) ... ok
+test_ct19_entradas_invalidas_nas_rotas (tests.test_interface.TestInterface.test_ct19_entradas_invalidas_nas_rotas) ... ok
 test_ct11_categoria_duplicada_e_bloqueada (tests.test_services.TestCategorias.test_ct11_categoria_duplicada_e_bloqueada) ... ok
 test_ct15_desempenho_listagem_1000_produtos (tests.test_services.TestDesempenho.test_ct15_desempenho_listagem_1000_produtos) ... ok
 test_ct07_entrada_aumenta_saldo (tests.test_services.TestMovimentacoes.test_ct07_entrada_aumenta_saldo) ... ok
@@ -16,8 +18,10 @@ test_ct03_preco_negativo_e_campos_invalidos (tests.test_services.TestProdutos.te
 test_ct04_consultar_por_nome_e_codigo (tests.test_services.TestProdutos.test_ct04_consultar_por_nome_e_codigo) ... ok
 test_ct05_editar_produto_sem_alterar_saldo (tests.test_services.TestProdutos.test_ct05_editar_produto_sem_alterar_saldo) ... ok
 test_ct06_exclusao_respeita_saldo (tests.test_services.TestProdutos.test_ct06_exclusao_respeita_saldo) ... ok
+test_ct16_valores_gigantes_sao_recusados_sem_excecao (tests.test_services.TestRegressao.test_ct16_valores_gigantes_sao_recusados_sem_excecao) ... ok
+test_ct17_busca_trata_curingas_como_texto (tests.test_services.TestRegressao.test_ct17_busca_trata_curingas_como_texto) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.178s
+Ran 19 tests in 0.132s
 
 OK

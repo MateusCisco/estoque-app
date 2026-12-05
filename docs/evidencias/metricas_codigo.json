@@ -1,0 +1,52 @@
+{
+  "cobertura_modulos": {
+    "app/__init__.py": [
+      20,
+      25
+    ],
+    "app/db.py": [
+      13,
+      23
+    ],
+    "app/routes.py": [
+      122,
+      127
+    ],
+    "app/services.py": [
+      136,
+      165
+    ]
+  },
+  "cobertura_ok": 291,
+  "cobertura_total": 340,
+  "cobertura_pct": 85.6,
+  "complexidade_media": 2.6,
+  "complexidade_max": 6,
+  "complexidade_top": [
+    [
+      6,
+      "app/services.py",
+      "_preco"
+    ],
+    [
+      5,
+      "app/services.py",
+      "registrar_movimentacao"
+    ],
+    [
+      5,
+      "app/services.py",
+      "_validar_produto"
+    ]
+  ],
+  "funcoes": 30,
+  "loc_app": 381,
+  "loc_testes": 216,
+  "loc_templates": 193,
+  "linhas_longas": 0,
+  "funcoes_publicas": 26,
+  "funcoes_com_docstring": 6,
+  "modulos": 4,
+  "modulos_com_docstring": 4,
+  "rn_marcadas": 7
+}

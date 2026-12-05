@@ -1,0 +1,92 @@
+{
+  "exploratorios": [
+    {
+      "id": "TE01",
+      "descricao": "Script HTML no nome do produto (XSS)",
+      "esperado": "Texto exibido escapado",
+      "obtido": "HTML escapado",
+      "ok": true
+    },
+    {
+      "id": "TE02",
+      "descricao": "Injeção de SQL no campo de busca",
+      "esperado": "Nenhum dado vazado; HTTP 200",
+      "obtido": "HTTP 200; nenhum produto listado",
+      "ok": true
+    },
+    {
+      "id": "TE03",
+      "descricao": "Busca por “%” (curinga do LIKE)",
+      "esperado": "Tratado como texto literal",
+      "obtido": "somente o produto com '%' no nome",
+      "ok": true
+    },
+    {
+      "id": "TE04",
+      "descricao": "Quantidade de entrada gigante (10^30)",
+      "esperado": "Recusada com HTTP 400",
+      "obtido": "HTTP 400",
+      "ok": true
+    },
+    {
+      "id": "TE05",
+      "descricao": "Preço infinito (1e999)",
+      "esperado": "Recusado com HTTP 400",
+      "obtido": "HTTP 400",
+      "ok": true
+    },
+    {
+      "id": "TE06",
+      "descricao": "Editar produto inexistente",
+      "esperado": "Redirecionamento com mensagem",
+      "obtido": "HTTP 302 (redireciona com mensagem)",
+      "ok": true
+    },
+    {
+      "id": "TE07",
+      "descricao": "Filtro de categoria não numérico",
+      "esperado": "Mensagem de erro, sem falha",
+      "obtido": "HTTP 200 com mensagem de erro",
+      "ok": true
+    },
+    {
+      "id": "TE08",
+      "descricao": "Movimentar sem selecionar produto",
+      "esperado": "Recusado com HTTP 400",
+      "obtido": "HTTP 400",
+      "ok": true
+    },
+    {
+      "id": "TE09",
+      "descricao": "Tipo de movimentação inválido",
+      "esperado": "Recusado com HTTP 400",
+      "obtido": "HTTP 400",
+      "ok": true
+    },
+    {
+      "id": "TE10",
+      "descricao": "Rota inexistente",
+      "esperado": "HTTP 404",
+      "obtido": "HTTP 404",
+      "ok": true
+    },
+    {
+      "id": "TE11",
+      "descricao": "Saída igual ao saldo (valor-limite)",
+      "esperado": "Permitida; saldo final 0",
+      "obtido": "HTTP 302; saldo final 0",
+      "ok": true
+    }
+  ],
+  "desempenho": {
+    "produtos": 1000,
+    "cadastro_ms_por_produto": 0.6825004560000139,
+    "listar_ms": 1.4316670000198428,
+    "buscar_ms": 0.24578800002927892,
+    "movimentacao_ms_por_operacao": 0.7410690670000122,
+    "resumo_ms": 0.4310360000090441,
+    "http_lista_ms": 21.58551206000027,
+    "http_painel_ms": 4.09336900000028,
+    "requisicoes": 100
+  }
+}
