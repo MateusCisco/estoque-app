@@ -129,6 +129,3 @@ estoque-app/
 
 Nenhuma senha, token ou credencial é publicada. Valores sensíveis devem ficar apenas no arquivo `.env` local.
 
-## Autor
-
-NOME DO ALUNO — Curso — Instituição — 2026
