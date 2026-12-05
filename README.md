@@ -94,7 +94,14 @@ python scripts/popular_exemplo.py
 python -m unittest -v
 ```
 
-São 15 testes automatizados, identificados como `ct01` a `ct15`, que correspondem aos casos de teste CT01–CT15 do documento técnico.
+São 19 testes automatizados, identificados como `ct01` a `ct19`, que correspondem aos casos de teste CT01–CT19 da documentação técnica.
+
+## Qualidade de software (testes exploratórios e métricas)
+
+```bash
+python scripts/testes_exploratorios.py   # robustez, segurança e desempenho (saída em JSON)
+python scripts/medir_metricas.py         # cobertura, complexidade e tamanho do código (JSON)
+```
 
 ## Estrutura do projeto
 
@@ -109,7 +116,7 @@ estoque-app/
 │   ├── static/style.css
 │   └── templates/         # telas HTML
 ├── docs/                  # documentação técnica (PDF) e diagramas
-├── scripts/popular_exemplo.py
+├── scripts/               # dados de exemplo, testes exploratórios e métricas
 ├── tests/                 # testes automatizados
 ├── .env.example
 ├── .gitignore
@@ -124,4 +131,4 @@ Nenhuma senha, token ou credencial é publicada. Valores sensíveis devem ficar 
 
 ## Autor
 
-Mateus Henrique Soares Silva — Engenharia de Software — FABRICA DE SOFTWARE II
+NOME DO ALUNO — Curso — Instituição — 2026

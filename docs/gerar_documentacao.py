@@ -25,17 +25,25 @@ from reportlab.platypus.tableofcontents import TableOfContents
 
 # =============================================================== DADOS EDITÁVEIS
 DADOS = {
-    "instituicao": "UNIALFA",
-    "curso": "ENGENHARIA DE SOFTWARE",
-    "aluno": "MATEUS HENRIQUE SOARES SILVA",
-    "disciplina": "FABRICA DE SOFTWARE II",
-    "professor": "EIKE LENNIE ANDRADE DIAS",
-    "cidade": "GOIÂNIA",
+    "instituicao": "NOME DA INSTITUIÇÃO DE ENSINO",
+    "curso": "Nome do Curso",
+    "aluno": "NOME COMPLETO DO ALUNO",
+    "disciplina": "Projeto de Desenvolvimento de Software",
+    "professor": "Nome do Professor",
+    "cidade": "Cidade",
     "ano": "2026",
-    "repositorio": "https://github.com/MateusCisco/estoque-app",
+    "repositorio": "https://github.com/SEU-USUARIO/estoque-app",
     "titulo": "SISTEMA DE CONTROLE DE ESTOQUE",
     "subtitulo": "documentação técnica do projeto de desenvolvimento de software",
-    
+    # Edite com sinceridade: descreva como (e se) usou ferramentas de IA.
+    "declaracao_ia": (
+        "Em conformidade com as regras da atividade avaliativa, declara-se que foi utilizada "
+        "ferramenta de inteligência artificial (Claude, desenvolvido pela Anthropic) como apoio, "
+        "com as seguintes finalidades: a) sugestão da estrutura inicial do código-fonte; "
+        "b) elaboração do esboço desta documentação e dos diagramas; c) sugestão de casos de "
+        "teste. O autor revisou, executou e testou todo o material produzido, compreende o seu "
+        "funcionamento e responde integralmente por ele."
+    ),
 }
 # =====================================================================================
 
@@ -52,9 +60,10 @@ corpo = ParagraphStyle("corpo", fontName=FONTE, fontSize=12, leading=18, alignme
 corpo_sr = ParagraphStyle("corpo_sr", parent=corpo, firstLineIndent=0)
 alinea = ParagraphStyle("alinea", parent=corpo, firstLineIndent=0, leftIndent=1.25 * cm)
 h1 = ParagraphStyle("H1", fontName=FONTE_B, fontSize=12, leading=18, spaceBefore=18, spaceAfter=12,
-                    alignment=TA_LEFT)
+                    alignment=TA_LEFT, keepWithNext=1)
 h1sn = ParagraphStyle("H1sn", parent=h1)  # seção primária sem numeração (referências, apêndice)
-h2 = ParagraphStyle("H2", fontName=FONTE_B, fontSize=12, leading=18, spaceBefore=12, spaceAfter=6)
+h2 = ParagraphStyle("H2", fontName=FONTE_B, fontSize=12, leading=18, spaceBefore=12, spaceAfter=6,
+                    keepWithNext=1)
 titulo_central = ParagraphStyle("TituloCentral", fontName=FONTE_B, fontSize=12, leading=18,
                                 alignment=TA_CENTER, spaceAfter=18)
 centro = ParagraphStyle("centro", fontName=FONTE, fontSize=12, leading=18, alignment=TA_CENTER)
@@ -206,7 +215,7 @@ def construir():
             "SQLite, testes automatizados e controle de versão com Git e GitHub. A rastreabilidade "
             "entre requisitos, regras, casos de uso, testes e código é demonstrada por meio de matriz "
             "específica. Os resultados mostram um sistema funcional, com nove requisitos funcionais, "
-            "sete regras de negócio aplicadas e quinze casos de teste executados com sucesso.",
+            "sete regras de negócio aplicadas e dezenove casos de teste executados com sucesso.",
             corpo_sr), Spacer(1, 0.6 * cm),
           P("<b>Palavras-chave:</b> engenharia de software; controle de estoque; requisitos; Flask; "
             "SQLite.", corpo_sr), PageBreak()]
@@ -256,8 +265,8 @@ def construir():
             "TÉCNICAS, 2011), com sumário, resumo, citações e referências elaborados segundo as demais "
             "normas da ABNT indicadas nas referências. As seções 2 a 5 especificam o sistema; as seções "
             "6 a 8 apresentam a modelagem e a arquitetura; as seções 9 e 10 demonstram a rastreabilidade "
-            "e os testes; e as seções 11 e 12 tratam do controle de versão e das considerações "
-            "finais.")]
+            "e os testes; e as seções 11 a 13 tratam de controle de versão, uso de inteligência "
+            "artificial e considerações finais.")]
 
     # ------------------------------------------------------- 2 DESCRIÇÃO DO SISTEMA
     S += [H1("2 DESCRIÇÃO DO SISTEMA"), H2("2.1 Visão geral"),
@@ -504,11 +513,11 @@ def construir():
             "testes e à funcionalidade implementada, demonstrando a coerência entre documentação e software.")]
     S += quadro("Matriz de rastreabilidade", [
         ["RF", "Regras", "Caso de uso", "Testes", "Funcionalidade implementada (rota e função)"],
-        ["RF01", "RN01, RN03, RN07", "UC01", "CT01, CT02, CT03, CT12", "/produtos/novo – services.criar_produto"],
-        ["RF02", "–", "UC01", "CT04, CT14", "/produtos – services.listar_produtos"],
-        ["RF03", "RN01, RN03, RN07", "UC01", "CT05", "/produtos/&lt;id&gt;/editar – services.editar_produto"],
-        ["RF04", "RN04", "UC01", "CT06", "/produtos/&lt;id&gt;/excluir – services.excluir_produto"],
-        ["RF05", "RN06", "UC02", "CT11", "/categorias – services.criar_categoria, listar_categorias"],
+        ["RF01", "RN01, RN03, RN07", "UC01", "CT01, CT02, CT03, CT12, CT16", "/produtos/novo – services.criar_produto"],
+        ["RF02", "–", "UC01", "CT04, CT14, CT17", "/produtos – services.listar_produtos"],
+        ["RF03", "RN01, RN03, RN07", "UC01", "CT05, CT18", "/produtos/&lt;id&gt;/editar – services.editar_produto"],
+        ["RF04", "RN04", "UC01", "CT06, CT18", "/produtos/&lt;id&gt;/excluir – services.excluir_produto"],
+        ["RF05", "RN06", "UC02", "CT11, CT19", "/categorias – services.criar_categoria, listar_categorias"],
         ["RF06", "RN03, RN07", "UC03", "CT07, CT13", "/movimentar – services.registrar_movimentacao"],
         ["RF07", "RN02, RN03, RN05", "UC04", "CT08, CT09, CT12", "/movimentar – services.registrar_movimentacao"],
         ["RF08", "RN07", "UC05", "CT09, CT12", "/movimentacoes – services.listar_movimentacoes"],
@@ -517,7 +526,7 @@ def construir():
 
     # ------------------------------------------------ 10 PLANO E EVIDÊNCIAS DE TESTES
     S += [H1("10 PLANO E EVIDÊNCIAS DE TESTES"),
-          P("O plano de testes possui quinze casos (CT01 a CT15), cada um implementado como teste "
+          P("O plano de testes possui dezenove casos (CT01 a CT19), cada um implementado como teste "
             "automatizado nos arquivos <font name='Courier'>tests/test_services.py</font> e "
             "<font name='Courier'>tests/test_interface.py</font>. O Quadro 15 apresenta as entradas, os "
             "resultados esperados e os resultados obtidos na execução realizada em "
@@ -553,6 +562,14 @@ def construir():
          "HTTP 200 em todas.", "HTTP 200 em todas."),
         ("CT15", "RNF01", "1.000 produtos cadastrados; listar todos e buscar “Produto 99”.",
          "Consulta concluída em menos de 2 segundos.", "Concluída em menos de 2 segundos."),
+        ("CT16", "RN03", "Entrada com quantidade 10^30; cadastro com preço 1e12.",
+         "Ambos recusados com mensagem de limite máximo, sem exceção.", "Ambos recusados com mensagem de validação."),
+        ("CT17", "RF02", "Produtos “Caderno” e “Desconto 50% off”; buscas por “%” e “_”.",
+         "“%” retorna 1 produto e “_” retorna 0 (curingas tratados como texto).", "Retornados 1 e 0 produtos."),
+        ("CT18", "RF03, RF04, RN04", "Pela interface: abrir edição, salvar, enviar edição inválida, excluir com saldo, excluir sem saldo, editar produto removido.",
+         "Mensagens de sucesso, erro HTTP 400 na edição inválida, bloqueio com saldo e aviso de produto inexistente.", "Conforme o esperado em todas as etapas."),
+        ("CT19", "RN01, RN06", "Filtros inválidos, categoria duplicada, produto com código duplicado e rota inexistente.",
+         "Mensagens de filtro inválido; HTTP 400 nas duplicidades; HTTP 404 na rota inexistente.", "Conforme o esperado."),
     ]
     linhas = [["ID", "Requisito / regra", "Entrada", "Resultado esperado", "Resultado obtido", "Status"]]
     for cid, req, entrada, esperado, obtido in casos:
@@ -592,13 +609,15 @@ def construir():
             "execução e teste. Senhas, chaves e o banco de dados local não são publicados, pois estão "
             "listados no <font name='Courier'>.gitignore</font> (RNF05).")]
 
+    # ------------------------------------------------ 12 USO DE IA
+    S += [H1("12 DECLARAÇÃO DE USO DE FERRAMENTAS DE INTELIGÊNCIA ARTIFICIAL"), P(d["declaracao_ia"])]
 
-    # --------------------------------------------- 12 CONSIDERAÇÕES FINAIS
-    S += [H1("12 CONSIDERAÇÕES FINAIS"),
+    # --------------------------------------------- 13 CONSIDERAÇÕES FINAIS
+    S += [H1("13 CONSIDERAÇÕES FINAIS"),
           P("O trabalho resultou em um sistema de controle de estoque funcional, que atende a nove "
             "requisitos funcionais, seis requisitos não funcionais e sete regras de negócio, todos "
             "rastreados até casos de uso, testes e código. A separação em camadas permitiu testar as "
-            "regras de negócio de forma automatizada, e a execução dos quinze casos de teste comprovou o "
+            "regras de negócio de forma automatizada, e a execução dos dezenove casos de teste comprovou o "
             "comportamento esperado."),
           P("Como limitações, destacam-se a ausência de autenticação, o uso local do SQLite e a falta de "
             "relatórios exportáveis. Como trabalhos futuros, sugerem-se controle de acesso por perfil, "
