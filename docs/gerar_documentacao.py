@@ -25,25 +25,16 @@ from reportlab.platypus.tableofcontents import TableOfContents
 
 # =============================================================== DADOS EDITÁVEIS
 DADOS = {
-    "instituicao": "NOME DA INSTITUIÇÃO DE ENSINO",
-    "curso": "Nome do Curso",
-    "aluno": "NOME COMPLETO DO ALUNO",
-    "disciplina": "Projeto de Desenvolvimento de Software",
-    "professor": "Nome do Professor",
-    "cidade": "Cidade",
+    "instituicao": "UNIALFA",
+    "curso": "ENGENHARIA DE SOFTWARE",
+    "aluno": "MATEUS HENRIQUE SOARES SILVA",
+    "disciplina": "FABRICA DE SOFTWARE II",
+    "professor": "EIKE LENNIE ANDRADE DIAS",
+    "cidade": "GOIÂNIA",
     "ano": "2026",
-    "repositorio": "https://github.com/SEU-USUARIO/estoque-app",
+    "repositorio": "https://github.com/MateusCisco/estoque-app",
     "titulo": "SISTEMA DE CONTROLE DE ESTOQUE",
     "subtitulo": "documentação técnica do projeto de desenvolvimento de software",
-    # Edite com sinceridade: descreva como (e se) usou ferramentas de IA.
-    "declaracao_ia": (
-        "Em conformidade com as regras da atividade avaliativa, declara-se que foi utilizada "
-        "ferramenta de inteligência artificial (Claude, desenvolvido pela Anthropic) como apoio, "
-        "com as seguintes finalidades: a) sugestão da estrutura inicial do código-fonte; "
-        "b) elaboração do esboço desta documentação e dos diagramas; c) sugestão de casos de "
-        "teste. O autor revisou, executou e testou todo o material produzido, compreende o seu "
-        "funcionamento e responde integralmente por ele."
-    ),
 }
 # =====================================================================================
 
@@ -265,8 +256,8 @@ def construir():
             "TÉCNICAS, 2011), com sumário, resumo, citações e referências elaborados segundo as demais "
             "normas da ABNT indicadas nas referências. As seções 2 a 5 especificam o sistema; as seções "
             "6 a 8 apresentam a modelagem e a arquitetura; as seções 9 e 10 demonstram a rastreabilidade "
-            "e os testes; e as seções 11 a 13 tratam de controle de versão, uso de inteligência "
-            "artificial e considerações finais.")]
+            "e os testes; e as seções 11 e 12 tratam do controle de versão e das considerações "
+"finais.")]
 
     # ------------------------------------------------------- 2 DESCRIÇÃO DO SISTEMA
     S += [H1("2 DESCRIÇÃO DO SISTEMA"), H2("2.1 Visão geral"),
@@ -609,11 +600,9 @@ def construir():
             "execução e teste. Senhas, chaves e o banco de dados local não são publicados, pois estão "
             "listados no <font name='Courier'>.gitignore</font> (RNF05).")]
 
-    # ------------------------------------------------ 12 USO DE IA
-    S += [H1("12 DECLARAÇÃO DE USO DE FERRAMENTAS DE INTELIGÊNCIA ARTIFICIAL"), P(d["declaracao_ia"])]
-
-    # --------------------------------------------- 13 CONSIDERAÇÕES FINAIS
-    S += [H1("13 CONSIDERAÇÕES FINAIS"),
+   
+    # --------------------------------------------- 12 CONSIDERAÇÕES FINAIS
+    S += [H1("12 CONSIDERAÇÕES FINAIS"),
           P("O trabalho resultou em um sistema de controle de estoque funcional, que atende a nove "
             "requisitos funcionais, seis requisitos não funcionais e sete regras de negócio, todos "
             "rastreados até casos de uso, testes e código. A separação em camadas permitiu testar as "

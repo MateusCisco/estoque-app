@@ -2,24 +2,24 @@
   "cobertura_modulos": {
     "app/__init__.py": [
       20,
-      25
+      26
     ],
     "app/db.py": [
       13,
-      23
+      24
     ],
     "app/routes.py": [
       122,
-      127
+      128
     ],
     "app/services.py": [
       136,
-      165
+      166
     ]
   },
   "cobertura_ok": 291,
-  "cobertura_total": 340,
-  "cobertura_pct": 85.6,
+  "cobertura_total": 344,
+  "cobertura_pct": 84.6,
   "complexidade_media": 2.6,
   "complexidade_max": 6,
   "complexidade_top": [

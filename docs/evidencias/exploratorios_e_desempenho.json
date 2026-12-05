@@ -80,13 +80,13 @@
   ],
   "desempenho": {
     "produtos": 1000,
-    "cadastro_ms_por_produto": 0.6825004560000139,
-    "listar_ms": 1.4316670000198428,
-    "buscar_ms": 0.24578800002927892,
-    "movimentacao_ms_por_operacao": 0.7410690670000122,
-    "resumo_ms": 0.4310360000090441,
-    "http_lista_ms": 21.58551206000027,
-    "http_painel_ms": 4.09336900000028,
+    "cadastro_ms_por_produto": 2.013222499983385,
+    "listar_ms": 4.135299939662218,
+    "buscar_ms": 0.3474999684840441,
+    "movimentacao_ms_por_operacao": 2.202137800049968,
+    "resumo_ms": 0.7171999895945191,
+    "http_lista_ms": 31.670660999370742,
+    "http_painel_ms": 5.811072000069544,
     "requisicoes": 100
   }
 }

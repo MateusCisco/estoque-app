@@ -1,5 +1,5 @@
 Comando: python -m unittest -v
-Data da execução: 28/11/2026 22:54
+Data da execução: 05/12/2026 09:27
 
 test_ct12_fluxo_completo_pela_interface (tests.test_interface.TestInterface.test_ct12_fluxo_completo_pela_interface) ... ok
 test_ct14_paginas_principais_respondem (tests.test_interface.TestInterface.test_ct14_paginas_principais_respondem) ... ok
@@ -22,6 +22,6 @@ test_ct16_valores_gigantes_sao_recusados_sem_excecao (tests.test_services.TestRe
 test_ct17_busca_trata_curingas_como_texto (tests.test_services.TestRegressao.test_ct17_busca_trata_curingas_como_texto) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 0.132s
+Ran 19 tests in 0.275s
 
 OK
