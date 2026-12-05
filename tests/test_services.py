@@ -136,6 +136,21 @@ class TestDesempenho(BaseTeste):
         self.assertLess(duracao, 2.0)  # RNF01
 
 
+class TestRegressao(BaseTeste):
+    def test_ct16_valores_gigantes_sao_recusados_sem_excecao(self):
+        pid = self.novo_produto()
+        with self.assertRaises(ErroDeNegocio):
+            services.registrar_movimentacao(self.conn, pid, "ENTRADA", str(10**30))
+        with self.assertRaises(ErroDeNegocio):
+            self.novo_produto(codigo="G1", preco="1e12")
+
+    def test_ct17_busca_trata_curingas_como_texto(self):
+        self.novo_produto(codigo="A1", nome="Caderno")
+        self.novo_produto(codigo="A2", nome="Desconto 50% off")
+        self.assertEqual(len(services.listar_produtos(self.conn, "%")), 1)
+        self.assertEqual(len(services.listar_produtos(self.conn, "_")), 0)
+
+
 class TestCategorias(BaseTeste):
     def test_ct11_categoria_duplicada_e_bloqueada(self):
         with self.assertRaises(ErroDeNegocio):

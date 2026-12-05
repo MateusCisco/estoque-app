@@ -21,6 +21,9 @@ def _texto(valor, campo, maximo, obrigatorio=True):
     return texto
 
 
+LIMITE_MAXIMO = 1_000_000_000
+
+
 def _inteiro(valor, campo, minimo=0):
     try:
         numero = int(str(valor).strip())
@@ -28,6 +31,8 @@ def _inteiro(valor, campo, minimo=0):
         raise ErroDeNegocio(f"{campo} deve ser um número inteiro.") from None
     if numero < minimo:
         raise ErroDeNegocio(f"{campo} deve ser maior ou igual a {minimo}.")
+    if numero > LIMITE_MAXIMO:
+        raise ErroDeNegocio(f"{campo} deve ser menor ou igual a {LIMITE_MAXIMO}.")
     return numero
 
 
@@ -38,6 +43,8 @@ def _preco(valor):
         raise ErroDeNegocio("Preço deve ser um número válido.") from None
     if math.isnan(numero) or math.isinf(numero) or numero < 0:
         raise ErroDeNegocio("Preço deve ser maior ou igual a zero.")  # RN03
+    if numero > LIMITE_MAXIMO:
+        raise ErroDeNegocio(f"Preço deve ser menor ou igual a {LIMITE_MAXIMO}.")
     return round(numero, 2)
 
 
@@ -96,7 +103,8 @@ def criar_produto(conn, dados):
     try:
         with conn:
             cur = conn.execute(
-                "INSERT INTO produto (codigo, nome, categoria_id, preco, quantidade, estoque_minimo) "
+                "INSERT INTO produto "
+                "(codigo, nome, categoria_id, preco, quantidade, estoque_minimo) "
                 "VALUES (?, ?, ?, ?, ?, ?)",
                 (campos["codigo"], campos["nome"], campos["categoria_id"],
                  campos["preco"], quantidade, campos["estoque_minimo"]),
@@ -148,8 +156,10 @@ def listar_produtos(conn, busca="", categoria_id=None):
     params = []
     busca = (busca or "").strip()
     if busca:
-        sql += " AND (p.nome LIKE ? OR p.codigo LIKE ?)"
-        params += [f"%{busca}%", f"%{busca}%"]
+        # escapa os curingas do LIKE para que "%" e "_" sejam buscados literalmente
+        termo = busca.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        sql += " AND (p.nome LIKE ? ESCAPE '\\' OR p.codigo LIKE ? ESCAPE '\\')"
+        params += [f"%{termo}%", f"%{termo}%"]
     if categoria_id:
         sql += " AND p.categoria_id = ?"
         params.append(int(categoria_id))
